@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pagamentos avulsos</title>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10201f);--ink:light-dark(#0c2b2f,#e9f3f2);--mut:light-dark(#4d676a,#a3bcbd);--line:light-dark(#c3d0d0,#36504f);--head:#0d4a4f;--foc:#ff7a1f;--falta:light-dark(#fff0b8,#54430f);--feito:light-dark(#edf3f2,#1a302f)}
@@ -38,14 +39,22 @@ td button{border:0;background:none;width:100%;min-height:41px;padding:0;color:va
 #ent input:focus-visible{outline:3px solid var(--foc)}#ent p{margin:0;font-size:15px;color:var(--mut)}#ent #ee{color:light-dark(#b3261e,#ffb4a9);font-weight:600}
 #eo{background:var(--foc);border-color:var(--foc);color:#1d0d00;font-size:18px;min-height:50px}.lk{border:0;background:none;text-decoration:underline;font-weight:500}
 #vz{margin:0;padding:12px 16px;background:var(--falta);display:flex;flex-wrap:wrap;gap:12px;align-items:center;flex:none}
-</style></head><body>
+/* pele Lionheart: preto, dourado, botao azul, letra fina */
+:root{--bg:light-dark(#fff,#16181c);--ink:light-dark(#23262b,#eceded);--mut:light-dark(#5f646d,#a7abb3);--line:light-dark(#dcdde1,#31343b);--head:#101114;--foc:light-dark(#1a6fd4,#5aa2f2);--azul:light-dark(#1a6fd4,#2272d3);--falta:light-dark(#fdf0c8,#4a3b10);--feito:light-dark(#f3f3f4,#202329)}
+body{font:15px/1.4 "Open Sans","Segoe UI",system-ui,sans-serif}
+header{background:#101114;color:#fff;border-bottom:3px solid #e3b341;margin-bottom:12px;padding-block:12px}header h1{font-weight:300;font-size:25px}header p{color:#b9bcc4}header button{background:transparent;border-color:#3a3d45;color:#fff}header button:hover{border-color:#e3b341}
+th{font-size:14px;font-weight:600;border-right-color:#ffffff24;border-bottom:2px solid #e3b341}button,#fi input:not([type=checkbox]),#fi select{border-radius:4px}input[type=checkbox]{accent-color:var(--azul)}
+#fi input:not([type=checkbox]),#fi select{font-size:15px}#pop div:hover,#pop div[aria-selected=true]{background:var(--azul)}#tot{font-weight:300;font-size:27px}
+#sa,#eo{background:var(--azul);border-color:var(--azul);color:#fff}#ent form{border-top:4px solid #e3b341}#ent h1{font-weight:300;font-size:27px}
+@media(max-width:600px){header{gap:8px}header h1{flex:1 1 100%}header p{flex:1 1 120px}header button{padding:6px 12px}}
+</style><script>try{const t=localStorage.getItem('pav_t');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body>
 <div id="ent" hidden><form id="ef" novalidate><h1 id="et">Pagamentos avulsos</h1><p id="ex2">Entre com o seu e-mail e a sua senha.</p>
 <label for="em">E-mail<input id="em" type="email" autocomplete="username"></label>
 <label for="co" hidden>Código de primeiro acesso<input id="co" autocomplete="off" autocapitalize="characters"></label>
 <label for="se"><span id="sl">Senha</span><input id="se" type="password" autocomplete="current-password"></label>
 <label for="s2" hidden>Repita a senha<input id="s2" type="password" autocomplete="new-password"></label>
 <p id="ee" role="alert"></p><button id="eo">Entrar</button><button type="button" class="lk" id="tr">Primeiro acesso ou esqueci a senha</button></form></div>
-<header><h1>Pagamentos avulsos</h1><p id="qm"></p><button id="sr">Sair</button></header>
+<header><h1>Pagamentos avulsos</h1><p id="qm"></p><button id="tm">Tema escuro</button><button id="sr">Sair</button></header>
 <div id="vz" hidden><span>O banco está vazio. Carregue o histórico pelo Excel de backup.</span><button id="im">Carregar histórico</button><input type="file" id="ia" accept=".xlsx" hidden></div>
 <div id="fi"><label for="fp">Período<select id="fp"></select></label><label for="de" hidden>De<input type="date" id="de"></label><label for="ate" hidden>Até<input type="date" id="ate"></label><label for="ff">Fornecedor<input id="ff" autocomplete="off" placeholder="Todos"></label><label for="fc">Centro de custo<select id="fc"></select></label><label for="fg">Pagou com<select id="fg"></select></label><label class="so" for="so"><input type="checkbox" id="so">Só o que falta no XFIN</label><button id="li">Limpar</button></div>
 <div id="g"><table><colgroup><col style="width:44px"><col style="width:142px"><col style="width:19%"><col><col style="width:190px"><col style="width:112px"><col style="width:124px"><col style="width:62px"><col style="width:44px"></colgroup>
@@ -85,6 +94,9 @@ const dois=n=>String(n).padStart(2,'0'),hoje=()=>{const d=new Date();return d.ge
 const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
 const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},poeLS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const diz=(t,ruim)=>{$('st').textContent=t;$('st').className=ruim?'ruim':''};
+// ---- tema
+const escuro=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark',rotT=()=>$('tm').textContent=escuro()?'Tema claro':'Tema escuro';
+$('tm').onclick=()=>{const t=escuro()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pav_t',t)}catch{}rotT()};rotT();
 // ---- sessao
 let S=le('pav_s'),eu='';
 class Erro extends Error{constructor(m,st){super(m);this.st=st}}
