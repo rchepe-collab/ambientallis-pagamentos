@@ -104,7 +104,7 @@ const valB=(k,v)=>(k==='d'||k==='x')?(v||null):v;
 let tS;const agenda=(ms=700)=>{clearTimeout(tS);tS=setTimeout(envia,ms)};
 function anota(r,k){const e=P[r.id]||={novo:r.n==null,c:{}};e.c[COL[k]||k]=valB(k,r[k]);if(e.novo)for(const q in COL)e.c[COL[q]]=valB(q,r[q]);const ok=poeLS(kP(),P);diz(ok?'Salvando…':'Salvando… não feche a página.');agenda()}
 let indo=null;
-const envia=()=>indo||=(async()=>{clearTimeout(tS);
+const envia=()=>indo||=(async()=>{await null;clearTimeout(tS);
  try{for(let id;id=Object.keys(P).find(i=>Object.keys(P[i].c).length);){const e=P[id],c=e.c;e.c={};let j;
   try{const dv={m:'POST',h:{Prefer:'resolution=ignore-duplicates,return=representation'},b:{id,...c}};
    if(e.novo&&c.excluido===undefined){j=await api('/rest/v1/pagamentos?on_conflict=id&select='+SEL,dv);if(!j.length)j=await muda(id,c)}else if(e.novo){const{excluido,...z}=c;await api('/rest/v1/pagamentos?on_conflict=id&select=id',{...dv,b:{id,...z}});j=await muda(id,{...z,excluido})}else j=await muda(id,c);
