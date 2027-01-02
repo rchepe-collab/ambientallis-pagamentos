@@ -1,4 +1,5 @@
 Voz Faber (pt-BR), do projeto Piper. Gravacoes com licenca CC0: https://github.com/OHF-Voice/voice-datasets
+Modelo-base treinado com Hi-Fi TTS (NVIDIA), licenca CC BY 4.0: https://www.openslr.org/109/
 falar.js, falar.wasm e falar.data: piper-phonemize (MIT), https://github.com/rhasspy/piper-phonemize, com espeak-ng (GPL-3.0), https://github.com/espeak-ng/espeak-ng
 falar.data traz so os arquivos do portugues e do ingles do espeak-ng.
 ort.js e ort-wasm-simd-threaded: ONNX Runtime Web (MIT), https://github.com/microsoft/onnxruntime
