@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.070
+Medições é o controle do que foi medido e faturado em cada cliente.
+
+00:00:04.430 --> 00:00:07.997
+Funciona como uma planilha, mas conversa com o contas a receber.
+
+00:00:08.820 --> 00:00:11.669
+Cada linha é um cliente, e a cor diz a situação.
+
+00:00:12.029 --> 00:00:13.504
+Azul já foi recebido.
+
+00:00:13.864 --> 00:00:15.040
+Verde está a receber.
+
+00:00:15.400 --> 00:00:17.742
+Amarelo foi medido, e falta a nota.
+
+00:00:18.102 --> 00:00:19.328
+Cinza não teve medição.
+
+00:00:20.153 --> 00:00:22.588
+Para lançar, clique na célula, e digite.
+
+00:00:22.948 --> 00:00:27.745
+A quantidade, o valor medido, o número da nota, o valor bruto e o vencimento.
+
+00:00:28.105 --> 00:00:30.013
+O líquido, o sistema calcula.
+
+00:00:31.253 --> 00:00:32.957
+Agora, veja em A receber.
+
+00:00:33.317 --> 00:00:36.893
+A conta já está lá, com o cliente, a filial e o vencimento.
+
+00:00:38.120 --> 00:00:40.659
+Por isso, não cadastre de novo em A receber.
+
+00:00:41.019 --> 00:00:45.002
+A mesma nota entraria duas vezes, e a receita ficaria maior do que é.
+
+00:00:45.820 --> 00:00:46.868
+Agora é com você.
+
+00:00:47.228 --> 00:00:50.729
+Abra as medições deste mês, e procure as linhas amarelas:
+
+00:00:50.919 --> 00:00:52.296
+são as que esperam a nota.
+
